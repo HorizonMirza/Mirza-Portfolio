@@ -12,15 +12,16 @@ ignoredBuiltDependencies:
   - unrs-resolver
 
 # Paksa versi aman untuk dependency milik Prisma CLI yang punya celah keamanan
-# (mysql2: GHSA-rgwj-5xj2-c3m3 dan lainnya, deepmerge-ts: stack exhaustion), dan source-map-js dari
-# Tailwind/PostCSS (GHSA-68fv-2mgg-jv7q, DoS pada source map; aman di >=1.2.2), dan vite dari
-# @vitejs/plugin-react/Vitest (GHSA-587h-7wmj-h5pm lewat launch-editor, hanya di Windows; aman di >=8.3.3).
+# (mysql2: GHSA-f763-mv98-7rv9 dan lainnya, aman di >=3.25.0; deepmerge-ts: stack exhaustion), dan
+# source-map-js dari Tailwind/PostCSS (GHSA-68fv-2mgg-jv7q, DoS pada source map; aman di >=1.2.2), dan
+# vite dari @vitejs/plugin-react/Vitest (GHSA-p4f5-76q4-ffq7, eksekusi kode lewat server pengembangan
+# yang terbuka ke jaringan; aman di >=8.3.7).
 # Hapus bila dependency induknya sudah memakai versi aman sendiri.
 overrides:
-  mysql2: ^3.23.1
+  mysql2: 3.26.7
   deepmerge-ts: ^8.0.0
   source-map-js: ^1.2.2
-  vite: ^8.3.3
+  vite: 8.3.7
   # minimatch lewat eslint dan @eslint/config-array (GHSA-g3hv-75wg-m249, GHSA-cf2h-pxjq-68xw,
   # GHSA-c859-jr93-m5j4, GHSA-hqmv-qgp3-jx75; aman di >=11.0.8). Dikunci 11.0.10 (>7 hari,
   # 11.0.11/11.0.12 belum 7 hari) dan @isaacs/nonrecursive-glob-match 1.0.3. Hapus bila eslint
@@ -34,6 +35,13 @@ overrides:
   # di >=3.22.1). Dikunci 3.22.4: versi terbaru 3.22.5 belum berumur 7 hari (WORKFLOW.md 10a). Hapus
   # bila prisma sudah memakai effect yang aman sendiri.
   'effect@<3.22.1': 3.22.4
+  # parse5 lewat jsdom (GHSA-wp8c-jm64-5g84, DoS; aman di >=8.1.1), hanya dipakai Vitest. Hapus bila
+  # jsdom sudah memakai versi aman sendiri.
+  'parse5@>=7.0.0 <8.1.1': 8.1.1
+  # semver lewat eslint-config-next (GHSA-rfgr-cjwv-66j6, ReDoS; aman di >=7.8.6 dan >=6.3.2), hanya
+  # alat lint. Hapus bila induknya sudah memakai versi aman sendiri.
+  'semver@>=7.0.0 <7.8.6': 7.8.6
+  'semver@>=6.0.0 <6.3.2': 6.3.2
 
 # Advisory tanpa versi perbaikan (patched: <0.0.0) yang hanya ada di alat pengembangan:
 # braces lewat eslint-config-next > @next/eslint-plugin-next > fast-glob > micromatch
