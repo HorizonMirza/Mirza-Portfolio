@@ -2,7 +2,8 @@
 
 // Pemotong gambar untuk semua unggahan gambar di admin (DESIGN.md
 // bagian 5.8): gambar yang dipilih dari folder ditampilkan di bingkai; digeser, diperbesar atau
-// diperkecil, dan diputar; perbandingan bingkai mengikuti tempat gambar di situs. Hasilnya dipotong di browser lalu
+// diperkecil, dan diputar; perbandingan bingkai mengikuti tempat gambar di situs (gambar project
+// mengikuti rasio aslinya agar tidak terpotong). Hasilnya dipotong di browser lalu
 // dikirim ke Cloudinary; tanpa teks alternatif (diisi otomatis di server). Tanpa library: kanvas 2D.
 
 import { Minus, Plus, RotateCw } from 'lucide-react'
@@ -15,7 +16,14 @@ import { cn } from '@/lib/utils'
 
 import { maxSideOf, UPLOAD_TARGETS, type UploadTarget } from '@backend/features/assets/targets'
 
-import { clampOffset, coverScale, effectiveSize, exportSize, type Rotation } from '../crop-math'
+import {
+  clampOffset,
+  coverScale,
+  effectiveSize,
+  exportSize,
+  frameRatio,
+  type Rotation,
+} from '../crop-math'
 
 const FRAME_MAX_W = 440
 const FRAME_MAX_H = 340
@@ -86,9 +94,11 @@ export function ImageCropDialog({
 
   const eff = bitmap ? effectiveSize(bitmap.width, bitmap.height, rotation) : { w: 1, h: 1 }
   // satu ukuran saja: perbandingan yang dipakai di situs untuk gambar ini
-  const ratio: number = spec.aspect
+  const range = 'sourceAspect' in spec && bitmap ? spec.sourceAspect : undefined
+  const ratio = frameRatio(eff.w, eff.h, spec.aspect, range)
+  // tinggi tidak dibulatkan: pembulatan memotong beberapa piksel dari gambar yang rasionya diikuti
   const frameW = Math.round(Math.min(FRAME_MAX_W, FRAME_MAX_H * ratio))
-  const frameH = Math.round(frameW / ratio)
+  const frameH = frameW / ratio
   const base = coverScale(eff.w, eff.h, frameW, frameH)
   const scale = base * zoom
   const safeOffset = clampOffset(offset, eff.w, eff.h, scale, frameW, frameH)
