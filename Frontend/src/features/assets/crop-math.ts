@@ -9,6 +9,16 @@ export function effectiveSize(width: number, height: number, rotation: Rotation)
   return rotation % 180 === 0 ? { w: width, h: height } : { w: height, h: width }
 }
 
+// rasio bingkai potong (lebar / tinggi): tetap `fallback`, atau mengikuti gambar asli dalam `range`
+export function frameRatio(
+  ew: number,
+  eh: number,
+  fallback: number,
+  range?: { min: number; max: number },
+) {
+  return range ? Math.min(range.max, Math.max(range.min, ew / eh)) : fallback
+}
+
 // skala terkecil yang membuat gambar menutupi seluruh bingkai (zoom 1)
 export function coverScale(ew: number, eh: number, frameW: number, frameH: number) {
   return Math.max(frameW / ew, frameH / eh)

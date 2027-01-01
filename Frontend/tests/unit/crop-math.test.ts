@@ -2,7 +2,13 @@
 
 import { describe, expect, it } from 'vitest'
 
-import { clampOffset, coverScale, effectiveSize, exportSize } from '@/features/assets/crop-math'
+import {
+  clampOffset,
+  coverScale,
+  effectiveSize,
+  exportSize,
+  frameRatio,
+} from '@/features/assets/crop-math'
 
 describe('pemotong gambar', () => {
   it('putaran 90/270 menukar lebar dan tinggi', () => {
@@ -17,6 +23,20 @@ describe('pemotong gambar', () => {
     expect(coverScale(1000, 500, 200, 200)).toBeCloseTo(0.4)
     // bingkai lebih lebar dari gambar: lebar yang menentukan
     expect(coverScale(300, 600, 300, 150)).toBeCloseTo(1)
+  })
+
+  it('gambar project diunggah utuh: bingkai mengikuti rasio asli dalam batas', () => {
+    const range = { min: 4 / 3, max: 5 / 2 }
+    // tangkapan layar lebar 1755x810: tidak ada bagian yang terbuang pada zoom 1
+    const ratio = frameRatio(1755, 810, 16 / 9, range)
+    const frameW = 440
+    const scale = coverScale(1755, 810, frameW, frameW / ratio)
+    expect(exportSize(frameW, frameW / ratio, scale, 2000)).toEqual({ width: 1755, height: 810 })
+    // di luar batas dipotong seperlunya
+    expect(frameRatio(1080, 2340, 16 / 9, range)).toBe(range.min)
+    expect(frameRatio(4000, 500, 16 / 9, range)).toBe(range.max)
+    // tanpa batas: rasio tetap tujuan itu
+    expect(frameRatio(1755, 810, 1)).toBe(1)
   })
 
   it('geser dibatasi agar bingkai tidak keluar dari gambar', () => {

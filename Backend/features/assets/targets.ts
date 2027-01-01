@@ -1,7 +1,8 @@
 // Tujuan unggahan gambar dan batasannya. Dipakai di klien (cek awal) dan server (cek ulang).
-// Tiap tujuan: label, aspect (rasio pemotong gambar), folder Cloudinary, maxBytes, maxSide (sisi
-// terpanjang hasil potong dalam piksel), formats, accept (input berkas), dan decorative (hiasan tanpa
-// teks alternatif). Semua berupa gambar; CV diisi sebagai link, foto utama beranda dari repo.
+// Tiap tujuan: label, aspect (rasio pemotong gambar), sourceAspect (bila ada, rasio pemotong
+// mengikuti gambar asli dalam batas ini), folder Cloudinary, maxBytes, maxSide (sisi terpanjang hasil
+// potong dalam piksel), formats, accept (input berkas), dan decorative (hiasan tanpa teks
+// alternatif). Semua berupa gambar; CV diisi sebagai link, foto utama beranda dari repo.
 export const UPLOAD_TARGETS = {
   'profile-photo': {
     label: 'Foto Profil',
@@ -25,6 +26,9 @@ export const UPLOAD_TARGETS = {
   'project-cover': {
     label: 'Sampul Project',
     aspect: 16 / 9,
+    // tangkapan layar utuh: situs menampilkan sampul mengikuti rasionya. Batas menjaga baris daftar
+    // project tidak terlalu tinggi atau terlalu tipis
+    sourceAspect: { min: 4 / 3, max: 5 / 2 },
     folder: 'portfolio/projects',
     maxBytes: 5 * 1024 * 1024,
     maxSide: 2000,
@@ -34,6 +38,8 @@ export const UPLOAD_TARGETS = {
   'project-gallery': {
     label: 'Galeri Project',
     aspect: 16 / 9,
+    // gambar galeri tampil utuh di dalam bingkai, termasuk tangkapan layar HP yang tinggi
+    sourceAspect: { min: 2 / 5, max: 5 / 2 },
     folder: 'portfolio/projects',
     maxBytes: 5 * 1024 * 1024,
     maxSide: 2000,
