@@ -156,7 +156,7 @@ Sumber: dokumen di repo GAAS (publik), laporan alur kerja di sesi Claude Code GA
 
 ### Catatan kerahasiaan GAAS
 
-**Yang tidak boleh masuk portofolio tanpa izin:** README repo menyatakan *"Proyek internal PGN Solution, tidak untuk didistribusikan di luar organisasi"*, padahal repo GitHub-nya **publik**. Isi laporan audit (temuan bug, keamanan, dan jumlah akun) juga tidak boleh dipublikasikan. Lihat pertanyaan 1 di bagian 10.
+**Yang tidak boleh masuk portofolio tanpa izin:** README repo menyatakan *"Proyek internal PGN Solution, tidak untuk didistribusikan di luar organisasi"*, padahal repo GitHub-nya saat itu **publik** (sejak 2027-01-01 sudah privat, sehingga tombol GitHub di situs tidak bisa dibuka pengunjung). Isi laporan audit (temuan bug, keamanan, dan jumlah akun) juga tidak boleh dipublikasikan. Lihat pertanyaan 1 di bagian 10.
 
 ### Untuk project berikutnya (dibuat lewat admin)
 
@@ -187,7 +187,7 @@ Usulan: project non-kode (Ace Padel Club, Horizon Organizer, Warnet Mobile) dita
 
 Pertanyaan yang sudah terjawab dihapus 2026-11-18; jawabannya tertuang di bagian 1–9. Yang masih terbuka:
 
-1. **Izin publikasi GAAS.** README repo GAAS menyatakan proyek internal yang tidak untuk didistribusikan di luar organisasi, tetapi repo GitHub-nya publik. Pemilik menerbitkan GAAS dan menyalakan tombol GitHub (2026-10-08), tetapi izin perusahaan belum tercatat. Jika belum ada izin, usul: tampilkan hanya ringkasan dan diagram alur (tanpa tautan repo), dan pertimbangkan menjadikan repo privat. SMART tidak dimasukkan sebagai project (tetap tampil di daftar pengalaman sesuai CV).
+1. **Izin publikasi GAAS.** README repo GAAS menyatakan proyek internal yang tidak untuk didistribusikan di luar organisasi, tetapi repo GitHub-nya waktu itu publik (kini privat). Pemilik menerbitkan GAAS dan menyalakan tombol GitHub (2026-10-08), tetapi izin perusahaan belum tercatat. Jika belum ada izin, usul: tampilkan hanya ringkasan dan diagram alur (tanpa tautan repo), dan pertimbangkan menjadikan repo privat. SMART tidak dimasukkan sebagai project (tetap tampil di daftar pengalaman sesuai CV).
 2. Boleh menulis bahwa GAAS dikembangkan dengan bantuan AI coding assistant (Claude Code, Antigravity, Codex)? Dan porsi pekerjaan Anda sendiri?
 3. Status pemakaian GAAS: sudah dipakai pengguna nyata, masih uji coba, atau prototipe? (Untuk bagian "hasil", tanpa angka karangan.)
 4. "Bisnis voucher game digital" di ringkasan CV: bagian dari Warnet Mobile atau usaha lain? (bagian 3)

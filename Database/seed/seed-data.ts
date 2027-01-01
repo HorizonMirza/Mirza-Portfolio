@@ -215,7 +215,7 @@ export const skillCategories: SeedSkillCategory[] = [
   {
     key: 'languages',
     name: { id: 'Bahasa Pemrograman', en: 'Programming Languages' },
-    skills: ['TypeScript', 'JavaScript', 'Python', 'C++', 'C', 'Java'],
+    skills: ['TypeScript', 'JavaScript', 'Python', 'C++', 'C', 'Java', 'C#'],
   },
   {
     key: 'frontend',
@@ -225,7 +225,7 @@ export const skillCategories: SeedSkillCategory[] = [
   {
     key: 'backend',
     name: { id: 'Backend', en: 'Backend' },
-    skills: ['Node.js', 'Laravel', 'FastAPI'],
+    skills: ['Node.js', 'Laravel', 'FastAPI', 'ASP.NET Core'],
   },
   {
     key: 'database',

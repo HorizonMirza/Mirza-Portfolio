@@ -37,4 +37,6 @@ export const SKILL_LOGOS: Record<string, { invertDark?: boolean }> = {
   openai: { invertDark: true },
   kiro: {},
   antigravity: {},
+  csharp: {},
+  dotnetcore: {},
 }

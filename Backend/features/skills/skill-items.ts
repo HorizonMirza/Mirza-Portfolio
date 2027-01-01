@@ -52,6 +52,7 @@ const ALIASES: Record<string, string> = {
   powerpoint: 'microsoftpowerpoint',
   ppt: 'microsoftpowerpoint',
   codex: 'openai',
+  aspdotnetcore: 'dotnetcore',
   googleantigravity: 'antigravity',
 }
 
