@@ -67,6 +67,7 @@ Sebelum menyerahkan pekerjaan jalankan: `lint`, `format:check`, `typecheck`, `te
 - Teks panel admin ditulis bahasa Indonesia lewat `useAdminT()`/`adminT()`, terjemahan Inggrisnya di `Backend/lib/admin-i18n-en.ts` (tes menolak teks admin tanpa terjemahan).
 - Komentar kode dan pesan commit **bahasa Indonesia**. Nama variabel, fungsi, dan berkas **bahasa Inggris**.
 - Commit dari Claude diawali `[CLAUDIA]` lalu Conventional Commits: `[CLAUDIA] feat(projects): tambah halaman detail` (pola repo GAAS). Permintaan pemilik: **jangan** menambah baris `Co-Authored-By`/`Claude-Session` di pesan commit.
+- Commit tampil atas nama pemilik, bukan Claude (permintaan pemilik; tidak perlu *verified*). Sebelum commit pertama di tiap sesi, atur di repo lokal: `git config user.name "Horizon Mirza"`, `git config user.email "$(git log -1 --author='Horizon Mirza' --format=%ae)"` (email tidak ditulis di repo), dan `git config commit.gpgsign false` (tanda tangan bawaan sesi cloud milik Claude).
 - Ikuti `DESIGN.md` bagian 1 dan 9: tanpa klise dan "AI slop", salinan spesifik dan personal.
 - **Jangan mengarang fakta.** Semua pengalaman, angka, dan klaim berasal dari CV atau dikonfirmasi pemilik (`Documentation/CONTENT.md`). Nomor telepon dan email pribadi tidak ditulis di repo, hanya lewat admin/seed/environment.
 - Referensi desain hanya untuk prinsip. Jangan menyalin tema, tata letak, atau teks dari situs orang lain.
