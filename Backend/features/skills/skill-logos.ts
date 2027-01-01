@@ -39,4 +39,7 @@ export const SKILL_LOGOS: Record<string, { invertDark?: boolean }> = {
   antigravity: {},
   csharp: {},
   dotnetcore: {},
+  vite: {},
+  pytorch: {},
+  opencv: {},
 }
