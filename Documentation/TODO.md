@@ -232,3 +232,4 @@ Status: **live di `mmirza.site` sejak 2026-10-01.** Milestone M0–M5 (setup, au
 | 2027-01-01 | Keputusan pemilik: peran di project MR Coffee menjadi "Frontend Developer" (migrasi `20270101100000_mr_coffee_role_frontend`). |
 | 2027-01-01 | Atas permintaan pemilik: gambar galeri MR Coffee (Menu, Promo, Tentang) diambil ulang dengan jendela lebih tinggi agar kartu, poster, dan isi halaman tidak terpotong; rasio tetap sama dengan sampul. |
 | 2027-01-01 | Atas permintaan pemilik: ringkasan dan teknologi project GAAS disesuaikan dengan repo-nya (migrasi `20270101110000_update_gaas_stack`): 7 modul, tambah Tailwind CSS serta skill baru C# dan ASP.NET Core (logo Devicon), yang juga tampil di globe skill. Peran, judul, dan gambar tetap. Repo GAAS kini privat. |
+| 2027-01-01 | Keputusan pemilik: tombol GitHub project GAAS disembunyikan karena repo-nya kini privat (migrasi `20270101120000_gaas_hide_repo_button`, `showRepo` = false). |

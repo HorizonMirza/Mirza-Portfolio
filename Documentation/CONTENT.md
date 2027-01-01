@@ -126,7 +126,7 @@ Enam project tampil (semua terbit). Pemilik menyunting isinya lewat Admin → Pr
 
 | Urutan | Project | Tahun | Peran | Tautan | Unggulan |
 |---|---|---|---|---|---|
-| 1 | GAAS: General Affair Application Support (aplikasi internal PT PGAS Solution) | 2026 | Fullstack Developer | repo GitHub (tombol menyala); tanpa demo | ya |
+| 1 | GAAS: General Affair Application Support (aplikasi internal PT PGAS Solution) | 2026 | Fullstack Developer | tombol GitHub disembunyikan (repo privat, 2027-01-01); tanpa demo | ya |
 | 2 | CatFin-R: Catering Finance (project kelompok Software Engineering) | 2026 | Front-End Developer | catering-finance-report-se.vercel.app | tidak |
 | 3 | RIPE.AI (project kelompok Computer Vision) | 2026 | Front-End Developer | fruit-classifier-mu.vercel.app | tidak |
 | 4 | Crypto Pedia | 2026 | Frontend Developer | huggingface.co/spaces/donut12345/ML_LSTM_BTC | tidak |
