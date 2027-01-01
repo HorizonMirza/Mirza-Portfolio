@@ -130,7 +130,7 @@ Enam project tampil (semua terbit). Pemilik menyunting isinya lewat Admin → Pr
 | 2 | CatFin-R: Catering Finance (project kelompok Software Engineering) | 2026 | Front-End Developer | catering-finance-report-se.vercel.app | tidak |
 | 3 | RIPE.AI (project kelompok Computer Vision) | 2026 | Front-End Developer | fruit-classifier-mu.vercel.app | tidak |
 | 4 | Crypto Pedia | 2026 | Frontend Developer | huggingface.co/spaces/donut12345/ML_LSTM_BTC | tidak |
-| 5 | MR Coffee (project pribadi) | 2025 | **[TANYA]** | tanpa tautan | tidak |
+| 5 | MR Coffee (project pribadi; isi dari repo HorizonMirza/MR-Coffee, 2027-01-01) | 2025 | UI/UX Designer & Frontend Developer | horizonmirza.github.io/MR-Coffee dan repo GitHub | tidak |
 | 6 | Swarna Creation (project pribadi untuk usaha EO teman) | 2026 | **[TANYA]** | tanpa tautan | tidak |
 
 Kategori semua project di database adalah `Software`; kategori `Komunitas & Bisnis` ada tetapi belum dipakai (lihat usulan di bawah). Teknologi lima project PDF: HTML, CSS, JavaScript (Crypto Pedia juga Chart.js, ditulis di uraian karena bukan skill di admin). Angka di tangkapan layar (akurasi model, jumlah event klien) tidak dikutip di teks. Foto GAAS dan tangkapan layar lima project lain ada di `Frontend/public/images/projects/`.
@@ -191,4 +191,4 @@ Pertanyaan yang sudah terjawab dihapus 2026-11-18; jawabannya tertuang di bagian
 2. Boleh menulis bahwa GAAS dikembangkan dengan bantuan AI coding assistant (Claude Code, Antigravity, Codex)? Dan porsi pekerjaan Anda sendiri?
 3. Status pemakaian GAAS: sudah dipakai pengguna nyata, masih uji coba, atau prototipe? (Untuk bagian "hasil", tanpa angka karangan.)
 4. "Bisnis voucher game digital" di ringkasan CV: bagian dari Warnet Mobile atau usaha lain? (bagian 3)
-5. Peran Anda di MR Coffee dan Swarna Creation (bagian 8).
+5. Peran Anda di Swarna Creation (bagian 8).
