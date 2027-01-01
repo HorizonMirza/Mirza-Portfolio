@@ -42,4 +42,5 @@ export const SKILL_LOGOS: Record<string, { invertDark?: boolean }> = {
   vite: {},
   pytorch: {},
   opencv: {},
+  astro: {},
 }

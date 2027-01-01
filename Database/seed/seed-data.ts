@@ -220,7 +220,7 @@ export const skillCategories: SeedSkillCategory[] = [
   {
     key: 'frontend',
     name: { id: 'Frontend', en: 'Frontend' },
-    skills: ['HTML', 'CSS', 'React', 'Next.js', 'Tailwind CSS', 'Bootstrap', 'Vite'],
+    skills: ['HTML', 'CSS', 'React', 'Next.js', 'Tailwind CSS', 'Bootstrap', 'Vite', 'Astro'],
   },
   {
     key: 'backend',
