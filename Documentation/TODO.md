@@ -230,3 +230,4 @@ Status: **live di `mmirza.site` sejak 2026-10-01.** Milestone M0–M5 (setup, au
 | 2027-01-01 | Atas permintaan pemilik: gambar sampul bawaan MR Coffee (`Frontend/public/images/projects/mr-coffee.jpg`) diganti tangkapan layar desain baru situsnya, rasio sama dengan yang lama. |
 | 2027-01-01 | Atas permintaan pemilik: project MR Coffee disesuaikan dengan repo `HorizonMirza/MR-Coffee` lewat migrasi data (`20270101093000_update_mr_coffee_project`): peran, ringkasan ID/EN, tambah skill Figma, dan tiga gambar galeri (Menu, Promo, Tentang) sehingga total 4. Tidak ada data yang dihapus. |
 | 2027-01-01 | Keputusan pemilik: peran di project MR Coffee menjadi "Frontend Developer" (migrasi `20270101100000_mr_coffee_role_frontend`). |
+| 2027-01-01 | Atas permintaan pemilik: gambar galeri MR Coffee (Menu, Promo, Tentang) diambil ulang dengan jendela lebih tinggi agar kartu, poster, dan isi halaman tidak terpotong; rasio tetap sama dengan sampul. |
