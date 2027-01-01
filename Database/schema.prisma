@@ -201,6 +201,8 @@ model Project {
   cover       Asset?          @relation("ProjectCover", fields: [coverId], references: [id], onDelete: SetNull)
   images      ProjectImage[]
   skills      Skill[]
+  // urutan chip teknologi (id skill); yang tidak tercantum menyusul dengan urutan skill
+  stackOrder  String[]        @default([]) @db.Uuid
   createdAt   DateTime        @default(now()) @db.Timestamptz(3)
   updatedAt   DateTime        @updatedAt @db.Timestamptz(3)
 

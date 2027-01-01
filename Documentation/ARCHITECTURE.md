@@ -215,6 +215,7 @@ erDiagram
       bool featured
       int order
       enum status "DRAFT | PUBLISHED"
+      string_array stackOrder "urutan chip teknologi (id skill), dari urutan pilihan di admin"
     }
     SkillCategory {
       string id PK

@@ -70,6 +70,8 @@ export async function saveProject(
     const values = parsed.data
     const data = toData(values)
     const skills = values.skillIds.map((id) => ({ id }))
+    // urutan chip di situs mengikuti urutan skill dipilih
+    const stackOrder = values.skillIds
 
     const saved = await getDb().$transaction(async (tx) => {
       if (projectId) {
@@ -81,6 +83,7 @@ export async function saveProject(
           where: { id: projectId },
           data: {
             ...data,
+            stackOrder,
             // Tanggal terbit pertama dipertahankan walau project dikembalikan ke draf.
             publishedAt: before.publishedAt ?? (values.status === 'PUBLISHED' ? new Date() : null),
             skills: { set: skills },
@@ -102,6 +105,7 @@ export async function saveProject(
       const created = await tx.project.create({
         data: {
           ...data,
+          stackOrder,
           order: (last._max.order ?? -1) + 1,
           publishedAt: values.status === 'PUBLISHED' ? new Date() : null,
           skills: { connect: skills },

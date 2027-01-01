@@ -10,6 +10,8 @@ import { CACHE_TAGS, PUBLIC_CACHE_SECONDS } from '@backend/lib/cache-tags'
 import { getDb } from '@backend/lib/db'
 import { type PublicImage, safeImage } from '@backend/lib/public-image'
 
+import { sortByStack } from './stack-order'
+
 export type PublicProjectSummary = {
   slug: string
   title_id: string
@@ -56,6 +58,7 @@ const summarySelect = {
   showDemo: true,
   showRepo: true,
   cover: { select: imageSelect },
+  stackOrder: true,
   skills: {
     select: { id: true, name: true, icon: true, logo: { select: { url: true } } },
     orderBy: [{ order: 'asc' }, { name: 'asc' }],
@@ -71,6 +74,14 @@ function withButtons<T extends { demoUrl: string | null; repoUrl: string | null 
   return { ...p, demoUrl: showDemo ? p.demoUrl : null, repoUrl: showRepo ? p.repoUrl : null }
 }
 
+// Chip teknologi tampil menurut urutan yang disimpan di project.
+function withStackOrder<T extends { skills: { id: string }[]; stackOrder: string[] }>({
+  stackOrder,
+  ...p
+}: T) {
+  return { ...p, skills: sortByStack(p.skills as T['skills'], stackOrder) }
+}
+
 // Hanya project berstatus terbit, urut sesuai urutan di admin.
 export const getPublishedProjects = cache(
   unstable_cache(
@@ -80,7 +91,7 @@ export const getPublishedProjects = cache(
         orderBy: [{ order: 'asc' }, { createdAt: 'asc' }],
         select: summarySelect,
       })
-      return rows.map((p) => ({ ...withButtons(p), cover: safeImage(p.cover) }))
+      return rows.map((p) => ({ ...withButtons(withStackOrder(p)), cover: safeImage(p.cover) }))
     },
     ['public-projects'],
     { tags: [CACHE_TAGS.projects], revalidate: PUBLIC_CACHE_SECONDS },
@@ -102,7 +113,7 @@ export const getPublishedProject = cache(
       if (!p) return null
       const { images, updatedAt, ...rest } = p
       return {
-        ...withButtons(rest),
+        ...withButtons(withStackOrder(rest)),
         cover: safeImage(rest.cover),
         images: images.flatMap((i) => safeImage(i.asset) ?? []),
         updatedAt: updatedAt.toISOString(),
